@@ -23,8 +23,8 @@ const createResume = async (req, res) => {
       experience: req.body.experience || [],
       projects: req.body.projects || [],
       skills: req.body.skills || [],
-      certifications: req.body.certifications || [],
-      summary: req.body.summary || '',
+      skillCategories: req.body.skillCategories || {},
+      achievements: req.body.achievements || [],
     });
     res.status(201).json(resume);
   } catch (error) {

@@ -41,7 +41,20 @@ const generateBullets = async (req, res) => {
 
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
-    const prompt = `Generate 3 strong resume bullet points for this ${type || 'project/experience'}: ${details}.
+    const isProject = (type || '').toLowerCase().includes('project');
+
+    const prompt = isProject
+      ? `Generate 4 ATS-friendly resume bullet points for this software project using only the given project name and tech stack.
+${details}
+Requirements:
+- Start each bullet with a strong action verb.
+- Focus on implementation, features, APIs, database, authentication, UI, and deployment where relevant.
+- Mention the tech stack naturally.
+- Keep each bullet under 22 words.
+- Do not write a paragraph description.
+- Do not invent fake metrics, companies, or users.
+Return only the bullet points, one per line, without numbering or dashes.`
+      : `Generate 3 strong resume bullet points for this ${type || 'project/experience'}: ${details}.
 Keep them concise, action-oriented, and beginner-friendly. Start each bullet with a strong action verb.
 Return only the 3 bullet points, one per line, without numbering or dashes.`;
 
