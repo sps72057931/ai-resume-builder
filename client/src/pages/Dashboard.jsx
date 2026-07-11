@@ -51,7 +51,7 @@ const Dashboard = () => {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-gray-500">Loading resumes...</p>
+        <p className="text-gray-400">Loading resumes...</p>
       </div>
     );
   }
@@ -60,25 +60,25 @@ const Dashboard = () => {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">My Resumes</h1>
-          <p className="mt-1 text-sm text-gray-600">Create and manage your resumes</p>
+          <h1 className="text-2xl font-bold text-gray-100">My Resumes</h1>
+          <p className="mt-1 text-sm text-gray-400">Create and manage your resumes</p>
         </div>
         <button
           onClick={handleCreate}
           disabled={creating}
-          className="rounded-md bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-800 disabled:opacity-50"
+          className="rounded-md bg-gray-100 px-4 py-2 text-sm text-gray-900 hover:bg-white disabled:opacity-50"
         >
           {creating ? 'Creating...' : '+ New Resume'}
         </button>
       </div>
 
       {resumes.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-gray-300 bg-white p-12 text-center">
-          <p className="text-gray-500">No resumes yet. Create your first one!</p>
+        <div className="rounded-lg border border-dashed border-gray-700 bg-gray-900 p-12 text-center">
+          <p className="text-gray-400">No resumes yet. Create your first one!</p>
           <button
             onClick={handleCreate}
             disabled={creating}
-            className="mt-4 rounded-md bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-800"
+            className="mt-4 rounded-md bg-gray-100 px-4 py-2 text-sm text-gray-900 hover:bg-white"
           >
             Create Resume
           </button>
@@ -88,22 +88,22 @@ const Dashboard = () => {
           {resumes.map((resume) => (
             <div
               key={resume._id}
-              className="rounded-lg border border-gray-200 bg-white p-4 transition hover:shadow-md"
+              className="rounded-lg border border-gray-800 bg-gray-900 p-4 transition hover:shadow-md hover:shadow-black/30"
             >
-              <h3 className="font-semibold text-gray-900">{resume.title}</h3>
-              <p className="mt-1 text-xs text-gray-500">
+              <h3 className="font-semibold text-gray-100">{resume.title}</h3>
+              <p className="mt-1 text-xs text-gray-400">
                 Updated {new Date(resume.updatedAt).toLocaleDateString()}
               </p>
               <div className="mt-4 flex gap-2">
                 <Link
                   to={`/resume/${resume._id}`}
-                  className="flex-1 rounded-md bg-gray-900 py-1.5 text-center text-sm text-white hover:bg-gray-800"
+                  className="flex-1 rounded-md bg-gray-100 py-1.5 text-center text-sm text-gray-900 hover:bg-white"
                 >
                   Edit
                 </Link>
                 <button
                   onClick={() => handleDelete(resume._id)}
-                  className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
+                  className="rounded-md border border-red-900 px-3 py-1.5 text-sm text-red-400 hover:bg-red-950"
                 >
                   Delete
                 </button>

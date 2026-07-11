@@ -35,11 +35,11 @@ const Register = () => {
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-lg border border-gray-800 bg-gray-900 p-8 shadow-sm">
         <h1 className="mb-6 text-center text-2xl font-bold">Create Account</h1>
 
         {error && (
-          <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600">{error}</div>
+          <div className="mb-4 rounded-md bg-red-950 p-3 text-sm text-red-400">{error}</div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -48,7 +48,7 @@ const Register = () => {
             <input
               type="text"
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-gray-100 focus:border-gray-400 focus:outline-none"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
@@ -59,7 +59,7 @@ const Register = () => {
             <input
               type="email"
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-gray-100 focus:border-gray-400 focus:outline-none"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
@@ -71,7 +71,7 @@ const Register = () => {
               type="password"
               required
               minLength={6}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-gray-700 bg-gray-950 px-3 py-2 text-sm text-gray-100 focus:border-gray-400 focus:outline-none"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
@@ -80,15 +80,15 @@ const Register = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-gray-900 py-2 text-sm text-white hover:bg-gray-800 disabled:opacity-50"
+            className="w-full rounded-md bg-gray-100 py-2 text-sm text-gray-900 hover:bg-white disabled:opacity-50"
           >
             {loading ? 'Creating account...' : 'Register'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-gray-400">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-gray-900 hover:underline">
+          <Link to="/login" className="font-medium text-gray-100 hover:underline">
             Login
           </Link>
         </p>
