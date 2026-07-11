@@ -120,14 +120,14 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
   };
 
   const inputClass =
-    'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-gray-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-500';
-  const labelClass = 'mb-1 block text-sm font-medium text-gray-700 dark:text-slate-300';
-  const sectionClass = 'rounded-lg border border-gray-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70';
+    'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-gray-500 focus:outline-none';
+  const labelClass = 'mb-1 block text-sm font-medium text-gray-700';
+  const sectionClass = 'rounded-lg border border-gray-200 bg-white p-4';
   const btnClass =
-    'rounded-md bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 disabled:opacity-50';
+    'rounded-md bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-800 disabled:opacity-50';
   const btnOutline =
-    'rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 disabled:opacity-50';
-  const dangerClass = 'text-xs text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300';
+    'rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 disabled:opacity-50';
+  const dangerClass = 'text-xs text-red-500 hover:text-red-700';
 
   return (
     <div className="space-y-6">
@@ -182,7 +182,7 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
           <button type="button" onClick={() => addArrayItem('education', emptyEducation)} className={btnOutline}>+ Add Education</button>
         </div>
         {(resume.education || []).map((edu, index) => (
-          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3 dark:border-slate-800">
+          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3">
             <div className="mb-2 flex justify-end">
               <button type="button" onClick={() => removeArrayItem('education', index)} className={dangerClass}>Remove</button>
             </div>
@@ -205,7 +205,7 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
           <button type="button" onClick={() => addArrayItem('experience', emptyExperience)} className={btnOutline}>+ Add Experience</button>
         </div>
         {(resume.experience || []).map((exp, index) => (
-          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3 dark:border-slate-800">
+          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3">
             <div className="mb-2 flex justify-end">
               <button type="button" onClick={() => removeArrayItem('experience', index)} className={dangerClass}>Remove</button>
             </div>
@@ -227,7 +227,7 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
               {(exp.bullets || ['']).map((bullet, bIndex) => (
                 <input key={bIndex} type="text" className={`${inputClass} mb-2`} value={bullet} onChange={(e) => updateBullet('experience', index, bIndex, e.target.value)} placeholder={`Bullet point ${bIndex + 1}`} />
               ))}
-              <button type="button" onClick={() => addBullet('experience', index)} className="text-xs text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white">+ Add bullet</button>
+              <button type="button" onClick={() => addBullet('experience', index)} className="text-xs text-gray-600 hover:text-gray-900">+ Add bullet</button>
             </div>
           </div>
         ))}
@@ -239,7 +239,7 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
           <button type="button" onClick={() => addArrayItem('projects', emptyProject)} className={btnOutline}>+ Add Project</button>
         </div>
         {(resume.projects || []).map((project, index) => (
-          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3 dark:border-slate-800">
+          <div key={index} className="mb-4 rounded-md border border-gray-100 p-3">
             <div className="mb-2 flex justify-end">
               <button type="button" onClick={() => removeArrayItem('projects', index)} className={dangerClass}>Remove</button>
             </div>
@@ -260,7 +260,7 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
               {(project.bullets || ['']).map((bullet, bIndex) => (
                 <input key={bIndex} type="text" className={`${inputClass} mb-2`} value={bullet} onChange={(e) => updateBullet('projects', index, bIndex, e.target.value)} placeholder={`Bullet point ${bIndex + 1}`} />
               ))}
-              <button type="button" onClick={() => addBullet('projects', index)} className="text-xs text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white">+ Add bullet</button>
+              <button type="button" onClick={() => addBullet('projects', index)} className="text-xs text-gray-600 hover:text-gray-900">+ Add bullet</button>
             </div>
           </div>
         ))}

@@ -95,7 +95,7 @@ const ResumeEditor = () => {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-gray-500 dark:text-slate-500">Loading resume...</p>
+        <p className="text-gray-500">Loading resume...</p>
       </div>
     );
   }
@@ -105,7 +105,7 @@ const ResumeEditor = () => {
       {/* Top bar with actions */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link to="/dashboard" className="text-sm text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white dark:text-white">
+          <Link to="/dashboard" className="text-sm text-gray-600 hover:text-gray-900">
             ← Back to Dashboard
           </Link>
           <h1 className="mt-1 text-xl font-bold">{resume.title}</h1>
@@ -113,13 +113,13 @@ const ResumeEditor = () => {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setShowPreview(!showPreview)}
-            className="rounded-md border border-gray-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:bg-gray-50 dark:bg-slate-900 dark:hover:bg-slate-800 lg:hidden"
+            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 lg:hidden"
           >
             {showPreview ? 'Show Form' : 'Show Preview'}
           </button>
           <button
             onClick={handleDownloadPDF}
-            className="rounded-md border border-gray-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:bg-gray-50 dark:bg-slate-900 dark:hover:bg-slate-800"
+            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50"
           >
             Download PDF
           </button>
@@ -141,8 +141,8 @@ const ResumeEditor = () => {
         {/* Live Preview - hidden on mobile when form is shown */}
         <div className={`${showPreview ? 'block' : 'hidden lg:block'}`}>
           <div className="sticky top-4">
-            <p className="mb-2 text-sm font-medium text-gray-600 dark:text-slate-400">Live Preview</p>
-            <div className="overflow-auto rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900 p-2">
+            <p className="mb-2 text-sm font-medium text-gray-600">Live Preview</p>
+            <div className="overflow-auto rounded-lg border border-gray-200 bg-gray-50 p-2">
               <ResumePreview resume={resume} previewRef={previewRef} />
             </div>
           </div>

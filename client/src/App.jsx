@@ -8,7 +8,7 @@ import ResumeEditor from './pages/ResumeEditor';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-gray-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-white text-gray-900 transition-colors duration-200">
       <Navbar />
       <Routes>
         <Route path="/login" element={<Login />} />
