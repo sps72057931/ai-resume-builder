@@ -67,9 +67,37 @@ const updateResume = async (req, res) => {
       return res.status(401).json({ message: 'Not authorized' });
     }
 
+    // Only allow known, editable fields through - prevents mass assignment
+    // (e.g. a malicious client sending "user" in the body to hijack ownership)
+    const {
+      title,
+      personalInfo,
+      education,
+      experience,
+      projects,
+      skills,
+      skillCategories,
+      achievements,
+      certifications,
+      summary,
+    } = req.body;
+
+    const allowedUpdates = {
+      ...(title !== undefined && { title }),
+      ...(personalInfo !== undefined && { personalInfo }),
+      ...(education !== undefined && { education }),
+      ...(experience !== undefined && { experience }),
+      ...(projects !== undefined && { projects }),
+      ...(skills !== undefined && { skills }),
+      ...(skillCategories !== undefined && { skillCategories }),
+      ...(achievements !== undefined && { achievements }),
+      ...(certifications !== undefined && { certifications }),
+      ...(summary !== undefined && { summary }),
+    };
+
     const updatedResume = await Resume.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      allowedUpdates,
       { new: true, runValidators: true }
     );
 

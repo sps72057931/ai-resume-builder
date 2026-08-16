@@ -44,18 +44,22 @@ const generateBullets = async (req, res) => {
     const isProject = (type || '').toLowerCase().includes('project');
 
     const prompt = isProject
-      ? `Generate 4 ATS-friendly resume bullet points for this software project using only the given project name and tech stack.
+      ? `Generate 4 ATS-friendly resume bullet points for this software project using the details below.
 ${details}
 Requirements:
 - Start each bullet with a strong action verb.
 - Focus on implementation, features, APIs, database, authentication, UI, and deployment where relevant.
 - Mention the tech stack naturally.
+- Use the date range only to infer recency/duration if relevant; do not print raw dates in the bullets.
+- Do not include the GitHub URL or live link text directly in the bullets - they are context only, not content to quote.
 - Keep each bullet under 22 words.
 - Do not write a paragraph description.
 - Do not invent fake metrics, companies, or users.
 Return only the bullet points, one per line, without numbering or dashes.`
-      : `Generate 3 strong resume bullet points for this ${type || 'project/experience'}: ${details}.
+      : `Generate 3 strong resume bullet points for this ${type || 'project/experience'} using the details below.
+${details}
 Keep them concise, action-oriented, and beginner-friendly. Start each bullet with a strong action verb.
+Use the location and dates only as context for scope/duration; do not print raw dates or location text in the bullets.
 Return only the 3 bullet points, one per line, without numbering or dashes.`;
 
     const result = await model.generateContent(prompt);

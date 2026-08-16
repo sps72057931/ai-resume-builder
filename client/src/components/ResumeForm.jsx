@@ -82,15 +82,26 @@ const ResumeForm = ({ resume, setResume, onSave, saving }) => {
   };
 
   const generateBullets = async (section, index) => {
+    const item = resume[section][index];
+
+    const requiredFields =
+      section === 'experience'
+        ? [item.role, item.company, item.location, item.techStack, item.startDate, item.endDate]
+        : [item.name, item.techStack, item.github, item.live, item.date];
+
+    if (requiredFields.some((field) => !field || !field.trim())) {
+      alert('Please fill in all fields before generating AI bullet points.');
+      return;
+    }
+
     const key = `${section}-${index}`;
     setAiLoading((prev) => ({ ...prev, bullets: key }));
 
     try {
-      const item = resume[section][index];
       const details =
         section === 'experience'
-          ? `Role: ${item.role || 'Not specified'} | Company: ${item.company || 'Not specified'} | Tech Stack: ${item.techStack || 'Not specified'}`
-          : `Project Name: ${item.name || 'Untitled Project'} | Tech Stack: ${item.techStack || 'Not specified'}`;
+          ? `Role: ${item.role} | Company: ${item.company} | Location: ${item.location} | Tech Stack: ${item.techStack} | Start Date: ${item.startDate} | End Date: ${item.endDate}`
+          : `Project Name: ${item.name} | Tech Stack: ${item.techStack} | GitHub URL: ${item.github} | Live Link: ${item.live} | Date: ${item.date}`;
 
       const { data } = await API.post('/ai/bullets', {
         details,
